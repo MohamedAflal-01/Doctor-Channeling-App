@@ -1,0 +1,3 @@
+D002|Dr.Afraha|VOG|2026-11-29 07:30|2500.0
+D003|Dr. Anas|Dermetology||3500.0
+D004|Dr. Akbar ali|MBBS||600.0

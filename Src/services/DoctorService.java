@@ -286,13 +286,13 @@ public class DoctorService {
 
         String[] slotParts = normalizedSlot.split("\\s+");
 
-        if(slotParts.length !=2 || !InputValidator.isValidDate(slotParts[0]) || !InputValidator.isValidDate(slotParts[1])){
+        if(slotParts.length !=2 || !InputValidator.isValidDate(slotParts[0]) || !InputValidator.isValidTime(slotParts[1])){
 
             System.out.println("Invalid time slot. Use YYYY-MM-DD HH:mm.");
             return false;
         }
 
-        if(!doctor.getAvailableTimeSlots().contains(timeSlot.trim())){
+        if(!doctor.getAvailableTimeSlots().contains(normalizedSlot)){
             System.out.println("Time slot not found.");
             return false;
         }

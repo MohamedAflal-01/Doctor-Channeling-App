@@ -1,1 +1,4 @@
-P001|Aflal|0768805396|aflal@gmail.com|kalmunai|21|pain
+P001|Aflal|0767448781|aflal@gmail.com|kalmunai|21|stomack pain
+P002|Himsy|0766352288|himsy@gmail.com|sainthamaruthu|22|headack
+P003|Haffe|0789456987|haffe@gmail.com|jaffna|25|lung failure
+P004|Humais|0724567896|humais@gmail.com|ninthavur|19|mental

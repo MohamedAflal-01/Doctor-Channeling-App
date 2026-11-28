@@ -136,7 +136,7 @@ public class AppointmentService {
         System.out.println("Waiting queues reconstructed sussfully!");
     }
 
-    //get the next wueue number for a particular time slot
+    //get the next queue number for a particular time slot
     private int getNextQueueNumber(String doctorId, LocalDate date, LocalTime time){
 
         int highestNumber = 0;
