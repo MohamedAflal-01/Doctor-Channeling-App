@@ -247,17 +247,11 @@ public class PatientService {
 
             String id = patient.getPatientId();
 
-            if(id != null && id.matches("p\\d+")){
+            if(id != null && id.matches("P\\d+")){
                 
-                try{
-                    int number = Integer.parseInt(id.substring(1));
+                int number = Integer.parseInt(id.substring(1));
 
-                    highestId = Math.max(highestId, number);
-                }
-
-                catch(NumberFormatException e){
-                    System.out.println("Invalid patient ID formate: " + id);
-                }
+                highestId = Math.max(highestId, number);
             }
         }
 
