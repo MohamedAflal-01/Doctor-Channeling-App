@@ -416,6 +416,11 @@ public class AppointmentService {
             waitingQueues.remove(key);
         }
 
+        else{
+
+            updateWaitingQueueNumber(doctorId, date, time);
+        }
+
         //notify to the promoted patient
         Patient patient = patientService.searchPatientById(nextPatient.getPatientId());
 
@@ -431,6 +436,42 @@ public class AppointmentService {
         saveAppointmentsToFile();
 
         doctorService.saveDoctorsToFile();
+    }
+
+    //update remaining waiting queue position
+    private void updateWaitingQueueNumber(String doctorId, LocalDate date, LocalTime time){
+
+        String key = generateWaitingQueueKey(doctorId, date, time);
+
+        PatientQueue queue = waitingQueues.get(key);
+
+        if(queue == null || queue.isEmpty()){
+            return ;
+        }
+
+        //temporeorily store waiting appoinment
+        ArrayList<Appoinment> waitingPatients = new ArrayList<>();
+
+        while(!queue.isEmpty()){
+
+            Appoinment appoinment = queue.dequeue();
+
+            if(appoinment != null){
+                waitingPatients.add(appoinment);
+            }
+        }
+
+        //reassign queue position while preserving FIFO order
+        for(int i=0; i < waitingPatients.size(); i++){
+
+            Appoinment appoinment = waitingPatients.get(i);
+
+            appoinment.setQueueNumber(i+1);
+
+            queue.enqueue(appoinment);
+        }
+
+        System.out.println("Waiting queue positions updated.");
     }
 
     //display all waiting list
