@@ -15,6 +15,7 @@ import Src.models.RescheduleRequest;
 import Src.services.AppointmentService;
 import Src.services.HomeVisitService;
 import Src.structures.PatientStack;
+import Src.services.PatientSortingService;
 
 import Src.utils.DataFileManager;
 
@@ -29,6 +30,7 @@ public class Main {
     private static AppointmentService appointmentService;
     private static HomeVisitService homeVisitService;
     private static PatientStack patientStack;
+    private static PatientSortingService patientSortingService;
 
     public static void main(String[] args) {
         
@@ -63,6 +65,8 @@ public class Main {
 
         patientStack = new PatientStack();
 
+        patientSortingService = new PatientSortingService(patientService);
+
         rebuildPatientStack();
 
         System.out.println("\nMediQueue services initialized successfully.");
@@ -89,7 +93,8 @@ public class Main {
             System.out.println("7. Home Visit Management");
             System.out.println("8. Reports and Analytics");
             System.out.println("9. Display All Appoinments");
-            System.out.println("10. Exit");
+            System.out.println("10. Patient Sorting");
+            System.out.println("11. Exit");
 
             System.out.println("========================================");
 
@@ -133,15 +138,19 @@ public class Main {
                     break;
 
                 case 10:
+                    patientSortingMenu();
+                    break;
+
+                case 11:
                     System.out.println("Exiting MediQueue....");
                     break;
 
                 default:
-                    System.out.println("Invalid Choice. Please Select 1 to 10 only.");
+                    System.out.println("Invalid Choice. Please Select 1 to 11 only.");
             }   
         }
 
-        while(choice != 10);
+        while(choice != 11);
     }
 
     //=========================================\\
@@ -1463,6 +1472,48 @@ public class Main {
         System.out.println("Total Locations: " + homeVisitService.getTotalLocations());
 
         System.out.println("\n=====================================");
+    }
+
+    //=========================================\\
+    //        starting patinet sorting         \\
+    //=========================================\\
+
+    //patient sorting menu
+    private static  void patientSortingMenu(){
+        
+        int choice;
+
+        do{
+
+            System.out.println("\n========== PATIENT SORTING ==========");
+
+            System.out.println("1. Sort Patients Using Bubble Sort");
+            System.out.println("2. Sort Patients Using Quick Sort");
+            System.out.println("3. Back to Main Menu");
+            System.out.println("=====================================");
+         
+            choice = readInt("Enter your choice: ");
+
+            switch(choice){
+
+                case 1:
+                    patientSortingService.sortUsingBubbleSort();
+                    break;
+
+                case 2:
+                    patientSortingService.sortUsingQuickSort();
+                    break;
+
+                case 3:
+                    System.out.println("Returning to Main Menu.......");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Please choice 1 to 3 only.");
+            }
+        }
+
+        while(choice != 3);
     }
     
     //=========================================\\
