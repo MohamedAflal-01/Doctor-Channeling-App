@@ -5,9 +5,10 @@ import java.util.List;
 
 import Src.models.Patient;
 
-public class QuickSort {
+public class QuickSort extends PatientSorter{
     
     //sort patients by age in ascending order
+    @Override
     public ArrayList<Patient> sortPatients(List<Patient> patients){
 
         //create a seperate collection
@@ -62,29 +63,5 @@ public class QuickSort {
         patients.set(high, temp);
 
         return i+1;
-    }
-
-    //display sorted patients
-    public void displaySortedPatients(List<Patient> patients){
-
-        if(patients == null || patients.isEmpty()){
-            System.out.println("No patient records available.");
-            return;
-        }
-
-        System.out.println("========== QUICK SORT - PATIENTS ==========");
-
-        System.out.println("Age: Ascending Order");
-
-        for(Patient patient : patients){
-
-            System.out.println("Patient ID: " + patient.getPatientId());
-
-            System.out.println("Patient Name: " + patient.getName());
-
-            System.out.println("Patient Age: " + patient.getAge());
-
-            System.out.println("===========================================");
-        }
     }
 }

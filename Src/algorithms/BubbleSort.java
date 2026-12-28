@@ -5,9 +5,10 @@ import java.util.List;
 
 import Src.models.Patient;
 
-public class BubbleSort {
+public class BubbleSort extends PatientSorter {
     
     //sort patient by age in ascending order
+    @Override
     public ArrayList<Patient> sortPatients(List<Patient> patients){
 
         //create a seperate collection
@@ -49,27 +50,4 @@ public class BubbleSort {
         return sortedPatients;
     }
 
-    //display sorted patient records
-    public void displaySortedPatients(List<Patient> patients){
-
-        if(patients == null || patients.isEmpty()){
-            System.out.println("No patient records available.");
-            return;
-        }
-
-        System.out.println("\n========== BUBBLE SORT - PATIENTS ==========");
-        System.out.println("Age: Ascending Order");
-        System.out.println("============================================");
-
-        for (Patient patient : patients){
-
-            System.out.println("Patient ID: " + patient.getPatientId());
-
-            System.out.println("Patient NAme: " + patient.getName());
-
-            System.out.println("Patient Age: " + patient.getAge());
-
-            System.out.println("============================================");
-        }
-    }
 }

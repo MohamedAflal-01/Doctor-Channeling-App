@@ -23,7 +23,8 @@ public class RescheduleRequest {
     private RequestStatus requestStatus;
 
     //call the values in the constructor
-    public RescheduleRequest(String requestId, String appoinmentId, String patientId, String doctorId, LocalDate requestedDate, LocalTime requestedTime){
+    public RescheduleRequest(String requestId, String appoinmentId, String patientId, 
+        String doctorId, LocalDate requestedDate, LocalTime requestedTime){
         this.requestId = requestId;
         this.appoinmentId = appoinmentId;
         this.patientId = patientId;
@@ -35,7 +36,8 @@ public class RescheduleRequest {
     }
 
     //seven parameter constructor
-    public RescheduleRequest(String requestId, String appoinmentId, String patientId, String doctorId, LocalDate requestedDate, LocalTime requestedTime, RequestStatus requestStatus){
+    public RescheduleRequest(String requestId, String appoinmentId, String patientId, 
+        String doctorId, LocalDate requestedDate, LocalTime requestedTime, RequestStatus requestStatus){
         this(requestId, appoinmentId, patientId, doctorId, requestedDate, requestedTime);
 
         this.requestStatus = requestStatus;

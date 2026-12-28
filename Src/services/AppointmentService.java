@@ -126,7 +126,8 @@ public class AppointmentService {
         //reconstruct sperate waiting queue
         for(Appoinment appoinment : waitingAppoinments){
 
-            String key = generateWaitingQueueKey(appoinment.getdoctorId(), appoinment.getAppoinmentDate(), appoinment.getAppoinmentTime());
+            String key = generateWaitingQueueKey(appoinment.getdoctorId(), 
+            appoinment.getAppoinmentDate(), appoinment.getAppoinmentTime());
 
             PatientQueue queue = waitingQueues.computeIfAbsent(key, k -> new PatientQueue());
 
@@ -143,7 +144,10 @@ public class AppointmentService {
 
         for(Appoinment appoinment : appoinments){
 
-            if(appoinment.getdoctorId().equalsIgnoreCase(doctorId) && appoinment.getAppoinmentDate().equals(date) && appoinment.getAppoinmentTime().equals(time) && appoinment.getStatus() == Appoinment.AppoinmentStatus.WAITING){
+            if(appoinment.getdoctorId().equalsIgnoreCase(doctorId) && 
+            appoinment.getAppoinmentDate().equals(date) && 
+            appoinment.getAppoinmentTime().equals(time) && 
+            appoinment.getStatus() == Appoinment.AppoinmentStatus.WAITING){
 
                 highestNumber = Math.max(highestNumber, appoinment.getQueueNumber());
             }

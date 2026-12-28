@@ -12,7 +12,8 @@ public class Doctor {
     private List<String> availableTimeSlots;
     private double consultationFee;
 
-    public Doctor(String doctorId, String name, String specialization, double consultationFee){
+    public Doctor(String doctorId, String name, String specialization, 
+        double consultationFee){
         this.doctorId = doctorId;
         this.name = name;
         this.specialization = specialization;

@@ -12,7 +12,8 @@ public class Patient {
     private String medicalHistory;
 
     //call the defined attributes in the constructor
-    public Patient(String patientId, String name, String mobileNumber, String email, String city, int age, String medicalHistory){
+    public Patient(String patientId, String name, String mobileNumber, 
+        String email, String city, int age, String medicalHistory){
         this.patientId = patientId;
         this.name = name;
         this.mobileNumber = mobileNumber;

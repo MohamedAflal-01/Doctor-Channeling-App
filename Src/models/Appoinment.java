@@ -24,7 +24,8 @@ public class Appoinment {
     private AppoinmentStatus status;
 
     //define the attributes using constructor
-    public Appoinment(String appoinmentId, String patientId, String doctorId, LocalDate appoinmentDate, LocalTime appoinmentTime, int queueNumber){
+    public Appoinment(String appoinmentId, String patientId, String doctorId, 
+        LocalDate appoinmentDate, LocalTime appoinmentTime, int queueNumber){
         this.appoinmentId = appoinmentId;
         this.patientId = patientId;
         this.doctorId = doctorId;
