@@ -3,7 +3,6 @@ package Src.services;
 import Src.models.Patient;
 
 import java.util.List;
-import java.util.ArrayList;
 
 import Src.algorithms.PatientSorter;
 import Src.algorithms.BubbleSort;
