@@ -139,6 +139,4 @@ public class Graph {
     public int getLocationCount(){
         return adjacencyList.size();
     }
-
-
 }

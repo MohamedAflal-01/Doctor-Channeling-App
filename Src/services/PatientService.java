@@ -136,7 +136,8 @@ public class PatientService {
     }
 
     //update patient details
-    public boolean updatePatient(String patientId, String mobileNumber, String email, String city, int age, String medicalHistory){
+    public boolean updatePatient(String patientId, String mobileNumber, 
+        String email, String city, int age, String medicalHistory){
 
         Patient patient = searchPatientById(patientId);
 
@@ -281,13 +282,17 @@ public class PatientService {
                 for (Patient patient : patients){
 
                     //prevent seperator conflicts
-                    if(!isValidFileField(patient.getPatientId()) || !isValidFileField(patient.getName()) || !isValidFileField(patient.getMobileNumber()) || !isValidFileField(patient.getEmail()) || !isValidFileField(patient.getCity()) || !isValidFileField(patient.getMedicalHistory())){
+                    if(!isValidFileField(patient.getPatientId()) || !isValidFileField(patient.getName()) || 
+                    !isValidFileField(patient.getMobileNumber()) || !isValidFileField(patient.getEmail()) || 
+                    !isValidFileField(patient.getCity()) || !isValidFileField(patient.getMedicalHistory())){
 
                         System.out.println("Unable to save patient record containing invalid file charecters.");
                         return false;
                     }
 
-                    writer.write(patient.getPatientId() + "|" + patient.getName() + "|" + patient.getMobileNumber() + "|" + patient.getEmail() + "|" + patient.getCity() + "|" + patient.getAge() + "|" + patient.getMedicalHistory());
+                    writer.write(patient.getPatientId() + "|" + patient.getName() + "|" + 
+                    patient.getMobileNumber() + "|" + patient.getEmail() + "|" + patient.getCity() 
+                    + "|" + patient.getAge() + "|" + patient.getMedicalHistory());
                     
                     writer.newLine();
                 }
@@ -342,7 +347,8 @@ public class PatientService {
                 }
 
                 try{
-                    Patient patient =new Patient(data[0], data[1], data[2], data[3], data[4], Integer.parseInt(data[5]), data[6]);
+                    Patient patient =new Patient(data[0], data[1], data[2], data[3], 
+                        data[4], Integer.parseInt(data[5]), data[6]);
 
                     if(!isValidPatientRecord(patient)){
 

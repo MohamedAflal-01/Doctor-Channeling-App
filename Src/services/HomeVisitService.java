@@ -176,7 +176,8 @@ public class HomeVisitService {
             //ensure the data folder exists
             Files.createDirectories(path.getParent());
 
-            try(BufferedWriter writer = Files.newBufferedWriter(path, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)){
+            try(BufferedWriter writer = Files.newBufferedWriter(path, StandardOpenOption.CREATE, 
+                StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)){
 
                 //save location
                 for(String location : graph.getLocations()){
@@ -253,7 +254,8 @@ public class HomeVisitService {
                         String destination = data[2];
                         Double distance = Double.parseDouble(data[3]);
 
-                        if(source.trim().isEmpty() || destination.trim().isEmpty() || distance <= 0 || !Double.isFinite(distance)){
+                        if(source.trim().isEmpty() || destination.trim().isEmpty() || distance <= 0 
+                        || !Double.isFinite(distance)){
 
                             System.out.println("Invalid road records skipped: " + line);
                             continue;

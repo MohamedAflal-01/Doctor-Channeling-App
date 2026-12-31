@@ -1,8 +1,12 @@
 LOCATION|Sainthamaruthu
 LOCATION|Addalaichenai
+LOCATION|Batticaloa
 LOCATION|ninthavur
 LOCATION|Matharasa Road
 LOCATION|Maruthamunai
 LOCATION|sainthamaruthu
 LOCATION|maruthamunai
 LOCATION|Kalmunai
+ROAD|Sainthamaruthu|Kalmunai|5.0
+ROAD|Addalaichenai|Kalmunai|5.0
+ROAD|Batticaloa|Kalmunai|35.0

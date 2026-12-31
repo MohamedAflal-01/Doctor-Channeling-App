@@ -1143,7 +1143,7 @@ public class Main {
 
         String source = readString("Enter starting location: ");
 
-        String destination = readString("Enter destination location");
+        String destination = readString("Enter destination location: ");
 
         if(!homeVisitService.locationExists(source) || !homeVisitService.locationExists(destination)){
 

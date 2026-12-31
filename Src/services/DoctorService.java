@@ -236,7 +236,8 @@ public class DoctorService {
 
         String[] slotParts = normalizedSlot.split("\\s+");
 
-        if(slotParts.length != 2 || !InputValidator.isValidDate(slotParts[0]) || !InputValidator.isValidTime(slotParts[1])){
+        if(slotParts.length != 2 || !InputValidator.isValidDate(slotParts[0]) || 
+        !InputValidator.isValidTime(slotParts[1])){
 
             System.out.println("Invalid time slot Use YYYY-MM-DD HH:mm.");
             return false;
@@ -286,7 +287,8 @@ public class DoctorService {
 
         String[] slotParts = normalizedSlot.split("\\s+");
 
-        if(slotParts.length !=2 || !InputValidator.isValidDate(slotParts[0]) || !InputValidator.isValidTime(slotParts[1])){
+        if(slotParts.length !=2 || !InputValidator.isValidDate(slotParts[0]) || 
+        !InputValidator.isValidTime(slotParts[1])){
 
             System.out.println("Invalid time slot. Use YYYY-MM-DD HH:mm.");
             return false;
@@ -372,7 +374,8 @@ public class DoctorService {
                 for(Doctor doctor : doctors){
 
                     //validate doctor fields
-                    if(!isValidFileField(doctor.getDoctorId()) || !isValidFileField(doctor.getName()) || !isValidFileField(doctor.getSpecialization())){
+                    if(!isValidFileField(doctor.getDoctorId()) || !isValidFileField(doctor.getName()) || 
+                    !isValidFileField(doctor.getSpecialization())){
 
                         System.out.println("Invalid doctor information cannot be saved.");
                         return false;
@@ -392,7 +395,8 @@ public class DoctorService {
 
                     String slotData = String.join(";", slots);
 
-                    writer.write(doctor.getDoctorId() + "|" + doctor.getName() + "|" + doctor.getSpecialization() + "|" + slotData + "|" + doctor.getConsultationFee());
+                    writer.write(doctor.getDoctorId() + "|" + doctor.getName() + "|" 
+                    + doctor.getSpecialization() + "|" + slotData + "|" + doctor.getConsultationFee());
 
                     writer.newLine();
                 }

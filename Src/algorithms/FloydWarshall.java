@@ -149,7 +149,7 @@ public class FloydWarshall {
         }
 
         else{
-            System.out.println("Shortest distance from " + source + "to " + destination + " is " + distance + " km");
+            System.out.println("Shortest distance from " + source + " to " + destination + " is " + distance + " km");
         }
     }
 
